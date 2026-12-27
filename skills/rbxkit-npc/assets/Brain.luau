@@ -1,9 +1,16 @@
 --!strict
 -- Caller supplies one validated candidate per step, distances in studs.
-export type State =
-	{ mode: string, target: number?, seen: number, generation: number, retryAt: number, failures: number }
+export type State = {
+	mode: string,
+	target: number?,
+	seen: number,
+	generation: number,
+	retryAt: number,
+	failures: number,
+	active: number?,
+}
 local function new(): State
-	return { mode = "patrol", target = nil, seen = -math.huge, generation = 0, retryAt = 0, failures = 0 }
+	return { mode = "patrol", target = nil, seen = -math.huge, generation = 0, retryAt = 0, failures = 0, active = nil }
 end
 local function invalidate(s: State)
 	s.generation += 1
@@ -28,7 +35,19 @@ local function step(s: State, now: number, id: number?, distance: number, sight:
 	s.target, s.mode = target, mode
 	return mode
 end
+-- A stale engine call still occupies a worker. Release only when it returns.
+local function start(s: State, now: number): number?
+	if s.active ~= nil or now < s.retryAt then
+		return nil
+	end
+	s.active = s.generation
+	return s.active
+end
 local function result(s: State, ticket: number, now: number, success: boolean): boolean
+	if ticket ~= s.active then
+		return false
+	end
+	s.active = nil
 	if ticket ~= s.generation then
 		return false
 	end
@@ -37,4 +56,4 @@ local function result(s: State, ticket: number, now: number, success: boolean): 
 	s.retryAt = now + (if success then 0.35 else 0.25 * 2 ^ (s.failures - 1))
 	return success
 end
-return table.freeze({ new = new, step = step, result = result, invalidate = invalidate })
+return table.freeze({ new = new, step = step, start = start, result = result, invalidate = invalidate })
