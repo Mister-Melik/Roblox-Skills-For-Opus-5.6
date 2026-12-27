@@ -17,7 +17,7 @@ FULL = COMMON + ("toolkit.py", ".claude-plugin/plugin.json", "WORKFLOWS.md")
 FILES = {
     "art": ["assets/relay.pipe", "scripts/audit_glb.py", "references/relay.md", "references/motion.md"],
     "combat": ["assets/Strike.luau", "references/wire.md"],
-    "data": ["assets/Inventory.luau", "references/storage.md"],
+    "data": ["assets/Inventory.luau", "assets/ShopStore.luau", "references/storage.md"],
     "economy": ["assets/Pace.luau"],
     "effects": ["assets/Burst.luau"],
     "luau": ["assets/Lifetime.luau"],
