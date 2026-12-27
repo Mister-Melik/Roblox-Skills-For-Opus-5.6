@@ -1,0 +1,12 @@
+.scratch/
+.venv/
+dist/
+__pycache__/
+*.py[cod]
+*.rbxl
+*.rbxl.lock
+*.rbxlx.lock
+.env
+.env.*
+*.log
+.DS_Store
