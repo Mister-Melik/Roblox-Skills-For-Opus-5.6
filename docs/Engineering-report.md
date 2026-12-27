@@ -6,7 +6,7 @@ Local review · 2026-12-27 · Windows · branch `toolkit/v0.1.0`
 
 The authenticated GitHub account owned the public repository [Mister-Melik/Roblox-Skills-For-Opus-5.6](https://github.com/Mister-Melik/Roblox-Skills-For-Opus-5.6). The title, owner's description and modeling preference matched the request. The similarly named workspace checkout pointed to another owner and was left untouched.
 
-At inspection the complete history was ac633a1 and 453ddf3, both README-only. There was one remote branch, main, with no tags, release, license, issues, pull requests, repository rulesets, automation or source implementation. Work branched from 453ddf3 in a new clone. Main and the remote were left unchanged. The supplied spelling “Sculpta” was resolved to the locally installed Sculta engine. The original preference for procedural modeling was retained, with Blender as an additional inspection and motion path.
+At inspection the complete history was ac633a1 and 453ddf3, both README-only. There was one remote branch, main, with no tags, release, license, issues, pull requests, repository rulesets, automation or source implementation. Work branched from 453ddf3 in a new clone. The initial review was completed locally before the GitHub update. The supplied spelling “Sculpta” was resolved to the locally installed Sculta engine. The original preference for procedural modeling was retained, with Blender as an additional inspection and motion path.
 
 ## Design
 
@@ -55,8 +55,8 @@ From source run `python verify.py --pairs --claude --rojo --blender blender` wit
 | 2584c1d | Matched task evidence, verifier and local performance lab |
 | 6961159 | Tested storage adapter and migrations |
 
-The documentation commit contains this report. Use `git log --oneline main..HEAD` to include the current commit. All commits are local. No remote branch, release, listing, sale or marketplace account was created.
+The initial report was committed in 8ad2487. See the repository history for subsequent packaging and verification changes.
 
 ## Limits and release decision
 
-This is a local engineering review build. No production certification is implied. The original repository did not specify a license. [The notice](../LICENSE) does not grant redistribution rights. Prioritize two-client tests, real device coverage, isolated persistence rehearsal, animated imports, broader blinded comparisons and cross-platform packaging before external distribution. No live DataStore, production place, paid asset service or deployment was exercised. Automatic Codex activation and model portability beyond the recorded checks remain unverified.
+This is a developer preview. No production certification is implied. The original repository did not specify a license. [The notice](../LICENSE) does not grant redistribution rights. Prioritize two-client tests, real device coverage, isolated persistence rehearsal, animated imports, broader blinded comparisons and cross-platform packaging before external distribution. No live DataStore, production place, paid asset service or deployment was exercised. Automatic Codex activation and model portability beyond the recorded checks remain unverified.

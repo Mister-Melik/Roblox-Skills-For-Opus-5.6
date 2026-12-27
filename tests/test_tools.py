@@ -62,6 +62,16 @@ class Tests(unittest.TestCase):
             results.append((release / "SHA256SUMS").read_bytes())
         self.assertEqual(results[0], results[1])
         self.assertEqual(len(list(release.glob("*.zip"))), 13)
+        published = ROOT / "downloads" / release.name
+        self.assertEqual({p.name for p in published.iterdir()}, {p.name for p in release.iterdir()})
+        for line in (published / "SHA256SUMS").read_text(encoding="ascii").splitlines():
+            digest, filename = line.split("  ")
+            self.assertEqual(hashlib.sha256((published / filename).read_bytes()).hexdigest(), digest)
+        for archive in release.glob("*.zip"):
+            with ZipFile(archive) as fresh, ZipFile(published / archive.name) as shipped:
+                self.assertEqual(fresh.namelist(), shipped.namelist())
+                for member in fresh.namelist():
+                    self.assertEqual(fresh.read(member), shipped.read(member), member)
         for line in results[1].decode("ascii").splitlines():
             digest, name = line.split("  ")
             archive = release / name

@@ -2,7 +2,13 @@
 
 Twelve project-installable Agent Skills for building and testing Roblox experiences. Start with the workflow that matches the bug or feature. Each skill includes a concrete artifact such as a Luau module, an import check, a test matrix or a release record.
 
-**0.1.0 · Local review build**
+**0.1.0 · Developer preview**
+
+[Download all 12 skills](https://github.com/Mister-Melik/Roblox-Skills-For-Opus-5.6/raw/refs/heads/main/downloads/roblox-fieldkit-0.1.0/roblox-fieldkit-0.1.0.zip) · [Individual packages](downloads/roblox-fieldkit-0.1.0) · [Play Signal Yard in Studio](https://github.com/Mister-Melik/Roblox-Skills-For-Opus-5.6/raw/refs/heads/main/downloads/SignalYard-0.1.0.rbxl)
+
+Extract the full skill ZIP before running the installer. For the playable demo, download the RBXL file, open it in Roblox Studio and press Play. The [relay model](downloads/relay.glb) is a separate modeling exercise.
+
+![Relay crystal rendered from four angles](downloads/relay.png)
 
 [Install](INSTALL.md) · [Workflows](WORKFLOWS.md) · [Demo](demo/README.md) · [Benchmark evidence](benchmarks/README.md) · [Compatibility](docs/Compatibility.md) · [Research](docs/Research.md)
 

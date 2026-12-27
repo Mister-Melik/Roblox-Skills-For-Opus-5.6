@@ -1,5 +1,7 @@
 # Local installation
 
+For a standalone ZIP, copy the one folder inside skills into your project's .claude/skills or .agents/skills directory. The following commands apply to the full toolkit.
+
 Unpack to a fresh folder. Use Python 3.10 or newer for the installer. Run from the folder with toolkit.py. Replace the example path with an existing game project directory.
 
 ```sh
