@@ -1,0 +1,4 @@
+# Sculta Pipe. Dimensions in meters. Z up. Three named meshes.
+foot = cyl(0.72, 0.22, segs=8, z0=0) | bevel(top_rim,0.045) | mat("slate",color=(0.08,0.16,0.23),metallic=0.45)
+collar = pipe(0.58,0.38,0.16,segs=12,z0=0.22) | mat("brass",color=(0.94,0.55,0.14),metallic=0.62)
+crystal = revolve([(0,0.22),(0.32,0.51),(0.32,0.82),(0,1.44)],segs=6) | mat("jade",color=(0.12,0.89,0.68),roughness=0.23)
