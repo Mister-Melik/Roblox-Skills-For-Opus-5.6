@@ -1,0 +1,10 @@
+{
+  "name": "roblox-fieldkit",
+  "version": "0.1.0",
+  "description": "Roblox Studio workflows, tested Luau modules and a Sculta asset lab for Claude Code.",
+  "author": {
+    "name": "Mister-Melik"
+  },
+  "repository": "https://github.com/Mister-Melik/Roblox-Skills-For-Opus-5.6",
+  "skills": "./skills/"
+}
