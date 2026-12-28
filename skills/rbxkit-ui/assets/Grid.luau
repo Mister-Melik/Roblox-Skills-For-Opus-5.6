@@ -5,11 +5,15 @@ local function fit(width: number, padding: number, gap: number, minimum: number,
 		width >= 0
 			and width < math.huge
 			and padding >= 0
+			and padding < math.huge
 			and gap >= 0
+			and gap < math.huge
 			and minimum >= 1
+			and minimum < math.huge
 			and maxCols >= 1
 			and maxCols % 1 == 0
 	)
+	minimum = math.ceil(minimum)
 	local inner = math.floor(width - 2 * padding)
 	if inner < minimum then
 		return 0, math.max(inner, 0)

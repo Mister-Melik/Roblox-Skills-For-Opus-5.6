@@ -1,20 +1,37 @@
-# Cross-skill workflows
+# Combine expertise around the user's project
 
-Begin with the row matching the current decision. Load only the named skill for that step. A handoff is a file, invariant or observation the next step can use. For an individual install, implement the handoff in the existing project or record the missing evidence.
+Start with the requested result. Follow the evidence across disciplines. A handoff is a concrete artifact, measurement or invariant. Keep decisions with the smallest set of people or tools that can verify them. Any order, subset or combination is valid.
 
-| Request | First deliverable | Next steps | Exit test |
-|---|---|---|---|
-| Build an inventory | rbxkit-studio maps source, writers and loop | rbxkit-data defines atomic grants, rbxkit-economy models pace, rbxkit-ui binds pending and result | Retry after lost response, rejoin and verify one grant |
-| Add a charged sword | rbxkit-combat specifies authoritative hit and cooldown | rbxkit-effects maps a cast ID to local cues, rbxkit-profile measures a crowd | Two observers agree through delay and respawn |
-| Fix a stuck patrol | rbxkit-npc records goal generation and progress | rbxkit-world checks reachability, rbxkit-luau invalidates stale callbacks | Block a route, despawn target, deliver late result |
-| Produce a modular shrine | rbxkit-art calibrates the pivot, scale and collider | rbxkit-world validates paths, rbxkit-effects checks readability | Walk through, stream out, re-enter at low quality |
-| Tune progression | rbxkit-economy calculates a baseline and stop condition | rbxkit-data checks compatibility, rbxkit-release rehearses rollback | Prior reader works with new records and old config |
-| Fix a leak | rbxkit-profile reproduces retained work | rbxkit-luau assigns teardown ownership, rbxkit-ui repeats mounts | One input produces one action after 30 cycles |
+## While exploring
 
-## Shared evidence record
+- **Unfamiliar project.** The Studio guide traces real source ownership, mappings and runtime differences. The Luau guide looks at types, yielding and lifetime. Preserve the existing public contract with a characterization test before changing an implementation.
+- **New direction.** The design guide separates explicit goals from assumptions. Test competing interpretations with the smallest reversible comparison. Reuse the project's tools and aesthetic. No initial framework, world layout, economy, camera or progression model is assumed.
+- **Unfamiliar engine behavior.** Verify the relevant API context, current release notes, availability and permissions. Try an isolated local probe. Record sufficient detail to distinguish documentation from observation.
 
-Record target and revision, authoritative source, assumptions, smallest failing sequence, expected and observed state, artifact or command, environment, sample size and what remains untested. Separate static analysis, deterministic simulation, Studio client, two clients, simulator and physical devices. Record the first point of disagreement across the server, replicated state and view.
+## At a handoff
 
-## Worked session
+| Evidence | Who needs it | What to verify |
+|---|---|---|
+| Client event trace with IDs, times and revisions | network, combat, effects | One authoritative outcome even when predicted feedback is corrected |
+| Existing save owner, migration and retry contract | data, commerce, economy | No grant on an uncertain write, one durable grant after retry |
+| Timelines of animation contact, movement and input | character, physics, camera, audio | Motion reads at gameplay scale, feet stay planted and cancellation releases control |
+| Route graph, collision and streamed instance lifetime | world, npc, quests | Reachable destinations in actual geometry and a recoverable interruption |
+| Roster, consent and snapshot version | rounds, social, network | Stale actions cannot affect a new roster or a changed offer |
+| Real viewport, input mode and projected subject size | ui, camera, art | Accessible controls and readable materials, poses and depth at the intended scale |
+| First confusing frame, missed cue or stalled choice | playtest, design, profile | Repeatable observation and a measurable correction without a performance regression |
+| Baseline, failed cases, version and rollback evidence | release | Missing evidence remains visible and deployment needs separate authorization |
 
-Ask the agent to add one purchasable beacon to an existing shop. Start with a read-only trace of the profile writer. Reuse its transaction path. Test a frozen profile with 18 coins and a single beacon request. Confirm the new profile has one beacon, zero coins and sequence 1. Replay against the new profile and verify identity is unchanged. Only then wire the pending view. Repeat after disconnect in an isolated test experience before claiming durability. The source edition includes a separate in-memory Studio exercise, Signal Yard.
+## Local tools in the complete package
+
+```sh
+python -I toolkit.py route "trace a double charge after a timeout"
+python -I toolkit.py doctor ../MyGame/default.project.json
+python -I toolkit.py map ../MyGame/src --focus persistence
+python -I toolkit.py review ../test-evidence/review.json --target my-sandbox --build my-revision --require persistence
+```
+
+The first command suggests guide locations based on English phrases. It cannot inspect the project or constrain the agent. The second examines Rojo declarations. The third locates likely call sites in Luau without executing source. Read the actual owner, tests and any live divergence. The last checks an existing local evidence record against a named target and revision. The record format ships with rbxkit-playtest. It does not capture, see, hear or approve anything.
+
+## Reduce context cost
+
+Open a guide only when its decision matters. Read references at the point of use. Keep raw logs, captures and large traces local. Hand off one observation, its reproduction and the next uncertain boundary. Narrow fixes can stop once verified. For large changes iterate over the relevant boundaries and rerun previously passing tests.

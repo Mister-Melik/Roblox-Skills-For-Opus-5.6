@@ -2,17 +2,21 @@
 -- One state per player per combat session. All times are trusted server seconds.
 export type State = { last: number, ready: number, tokens: number, at: number }
 local function new(now: number): State
+	assert(math.abs(now) < math.huge)
 	return { last = 0, ready = now, tokens = 4, at = now }
 end
 
 local function begin(state: State, now: number, seq: unknown, canAct: boolean): string
-	local elapsed = math.max(0, now - state.at)
-	state.at = math.max(state.at, now)
+	if not (now >= state.at and now < math.huge) then
+		return "invalid"
+	end
+	local elapsed = now - state.at
+	state.at = now
 	state.tokens = math.min(4, state.tokens + elapsed * 5)
-	if state.tokens < 1 then
+	if state.tokens < 1 - 1e-9 then
 		return "rate"
 	end
-	state.tokens -= 1
+	state.tokens = math.max(0, state.tokens - 1)
 	if type(seq) ~= "number" or not (seq >= 1 and seq <= 2147483647 and seq % 1 == 0) then
 		return "invalid"
 	end

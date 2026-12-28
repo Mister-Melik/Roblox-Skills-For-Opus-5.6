@@ -1,0 +1,9 @@
+# Decide whether a change helped
+
+Define the opportunity before choosing an event. Count a player once per eligible attempt, version and cohort. Decide whether the denominator is people, sessions or attempts. A rising completion rate among fewer exposed players may conceal a broken join.
+
+- Establish a baseline for the same build family, device mix and time window. Choose one player outcome, guardrails for errors, frame time, saves and spending, and a rollback owner. For a multi-step journey define the start, success and opt-out states. Separate repeated attempts with stable funnel session IDs where appropriate. See [funnel events](https://create.roblox.com/docs/production/analytics/funnel-events).
+- Emit from the trusted transition that establishes each fact. Never grant from analytics. Check duplicate joins, retries, late events and service loss in isolation. Keep dimensions low-cardinality, with no raw chat, secrets or account identifiers in event labels. Compare local transition counts with delivered counts before interpreting the dashboard.
+- Record cohort assignment, sample floor, observation interval, exposure ceiling, minimum meaningful change and automatic stop conditions before looking at results. Keep assignments stable through rejoin. Split by device and acquisition path. Do not infer causation from a before/after chart alone.
+- Rehearse a broken config and an old server during rollout. Keep a known-good fallback and expose the active version in internal diagnostics. Confirm a disabled feature can still finish or compensate an outstanding durable operation. Restore the previous setting, verify a fresh session and recheck already running servers. Capture unresolved writes separately.
+- Treat a missing denominator, absent guardrail or inconsistent telemetry as unknown. For a local evidence record use rbxkit-playtest. Its file check can identify gaps but cannot establish a safe rollout.

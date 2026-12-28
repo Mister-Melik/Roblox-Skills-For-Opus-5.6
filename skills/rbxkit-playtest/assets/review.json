@@ -1,0 +1,38 @@
+{
+  "target": "local-demo",
+  "build": "rev2",
+  "baseline": "rev1",
+  "route": "Cold spawn to lift and back after denial",
+  "device": "Simulated phone landscape, touch, graphics 4",
+  "checks": [
+    {
+      "channel": "visual",
+      "before": "spawn.png",
+      "after": "retest.png",
+      "observed": "",
+      "result": "unverified"
+    },
+    {
+      "channel": "gameplay",
+      "before": "first.log",
+      "after": "second.log",
+      "observed": "",
+      "result": "unverified"
+    },
+    {
+      "channel": "recovery",
+      "before": "denial.log",
+      "after": "retry.log",
+      "observed": "",
+      "result": "unverified"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "time_to_lift_s",
+      "before": null,
+      "after": null,
+      "at_most": 15
+    }
+  ]
+}

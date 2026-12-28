@@ -4,7 +4,8 @@ dist/
 __pycache__/
 *.py[cod]
 *.rbxl
-!downloads/SignalYard-*.rbxl
+*.rbxlx
+.ruff_cache/
 *.rbxl.lock
 *.rbxlx.lock
 .env

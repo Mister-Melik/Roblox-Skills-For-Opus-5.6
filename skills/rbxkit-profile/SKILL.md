@@ -11,6 +11,18 @@ description: "Diagnose Roblox frame spikes, memory growth and network load. Desi
 4. Add a pure regression with controlled inputs and a Studio scenario. Use rbxkit-luau for isolation. A pure test bypasses replication and engine scheduling. Repeat under the same load and with a second observer when relevant. Confirm the original repro fails on the old code.
 5. From a CSV with a frame_ms column of positive milliseconds, run `python scripts/frames.py before.csv after.csv --budget 16.67` from the skill folder. [frames.py](scripts/frames.py) reports nearest-rank p50, p95, p99, worst frame and strict budget misses. Supply your own budget. This is a **normalized** CSV, not a raw profiler export. Report capture length, distribution across runs and correctness checks. A simulator cannot certify device FPS.
 
-Example — “Opening inventory gets slower each time.” Repeat the identical 30 opens, count live handlers and rows after close, compare p95 and inspect the worst frame. Remove the duplicate subscription, replay, and assert one activation sends one event. Give rbxkit-ui the failing lifecycle trace.
+## Find the expensive moment
+
+Capture consecutive frames in order. In Studio client play, sample PreRender delta in seconds, multiply by 1000 and append to a preallocated, bounded array. Disconnect on completion or teardown. Export the rows **after** sampling. Include the first encounter separately from warm repeats. A render interval includes waiting and scheduling, so use profiler spans to attribute cost.
+
+`worst_frame` and `streak_start` use one-based sample numbers. `longest_miss_ms` sums the full duration of the longest continuous over-budget interval. `total_excess_ms` sums only the excess across all misses. Compare equal-duration routes. A short stall can hide behind an unchanged p95. Align its onset to events in the same capture, such as first use of an effect, streaming a district, or a full inventory refresh.
+
+| Symptom | Isolate in a test copy | Preserve |
+|---|---|---|
+| Turning toward town stalls | Freeze local decoration, then test transparency layers independently | Landmark visibility and collision |
+| Inventory slows after 30 opens | Count retained rows and handlers after closing and settling | One action per activation |
+| Many NPCs stall the server | Offset path refresh schedules and compare server work by frame | Arrival latency and target fairness |
+
+Set explicit CI limits on a stable device/route, e.g. `--max-p95 20 --max-stall 90` in milliseconds. Exit 1 reports a limit violation in any file. Exit 2 indicates invalid data. Without limits the tool only measures. Reject a faster variant that violates the invariant. Restore graphics and simulation settings, remove probes and record the replay steps.
 
 [MicroProfiler](https://create.roblox.com/docs/performance-optimization/microprofiler) · [Performance](https://create.roblox.com/docs/performance-optimization/improve) · [Testing modes](https://create.roblox.com/docs/studio/testing-modes)

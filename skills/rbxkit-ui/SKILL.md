@@ -11,6 +11,12 @@ description: "Build Roblox HUDs, shops, inventory panels and input flows across 
 4. On activation, disable repeat while a correlated request is pending. Show pending state immediately. Apply only current authoritative revisions. A timeout offers resync using the same operation ID where applicable. On close, invalidate stale callbacks and detach connections with rbxkit-luau. Use rbxkit-data for the server protocol.
 5. Exercise the [interaction matrix](references/matrix.md). Capture clipping, scroll reach, focus and server action count. Include one low-end physical device before making device performance claims. Consult rbxkit-effects for feedback with redundant text and motion cues.
 
-Example — “Four shop columns overflow in portrait.” Compute columns from the inner width, then apply fixed pixel cell sizes to UIGridLayout. At 320 px with 12 px side padding, 8 px gaps and a 92 px minimum, three 93 px tiles fit. At 100 px switch to a one-row compact design.
+## Inspect the rendered state
+
+On a fresh spawn, capture the actual screen before interacting. Identify the next action without reading source. Hide instructions and test whether shape, label and placement still explain what matters. Inspect at larger text size, high background opacity and reduced motion. Reflow content when these [GuiService preferences](https://create.roblox.com/docs/reference/engine/classes/GuiService) change. Keep objective text clear of the avatar, aiming reticle, thumb zones and subtitles. Compare a second capture after the first success or failure.
+
+Run [Targets.luau](assets/Targets.luau) on the required visible controls at each checkpoint. Pass their clipping ancestors and reserved controls to catch a nominally large button that loses most of its hit area. The matrix includes a Studio adapter. Recheck the flagged corner with an actual input and verify the resulting server action.
+
+Example — “Four shop columns overflow in portrait.” At 320 px with 12 px side padding, 8 px gaps and a 92 px minimum, three 93 px tiles fit. At 100 px switch to a compact design.
 
 [Input](https://create.roblox.com/docs/input) · [Constraints](https://create.roblox.com/docs/ui/size-modifiers) · [ScreenGui](https://create.roblox.com/docs/reference/engine/classes/ScreenGui) · [GuiButton](https://create.roblox.com/docs/reference/engine/classes/GuiButton#Activated)

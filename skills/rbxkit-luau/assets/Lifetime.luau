@@ -28,7 +28,8 @@ local function new()
 		for i = #cleanups, 1, -1 do
 			local ok, err = pcall(cleanups[i])
 			if not ok then
-				table.insert(errors, tostring(err))
+				local printable, message = pcall(tostring, err)
+				table.insert(errors, if printable then message else "Cleanup error could not be formatted")
 			end
 		end
 		table.clear(cleanups)

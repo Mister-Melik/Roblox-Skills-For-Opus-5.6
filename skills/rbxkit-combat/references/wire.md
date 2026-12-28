@@ -3,9 +3,10 @@
 One reliable remote accepts a single increasing integer. Keep a per-player Strike.new(os.clock()) until leave. Avoid resetting sequence on character death if the client counter survives. For a session restart issue a fresh server epoch and check it before accepting old packets. Resolve resync from server state. Drop over-budget traffic silently to bound outbound work.
 
 ```luau
-remote.OnServerEvent:Connect(function(player, seq)
+remote.OnServerEvent:Connect(function(player, ...)
     local state = sessions[player]
     if not state then return end
+    local seq = if select("#", ...) == 1 then (...) else nil
     local code = Strike.begin(state, os.clock(), seq, equippedAndAlive(player))
     if code == "rate" then return end
     if code == "swing" then

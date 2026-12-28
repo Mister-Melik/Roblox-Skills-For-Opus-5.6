@@ -1,0 +1,27 @@
+{
+  "topics": {
+    "playtest": "playtest|first minute|first time|first session|first player|new player|onboarding|gameplay loop|retention|fun|confusing|game audit|see the game|test the game|first impression|screenshot|quality audit|satisfaction|ftue|audit|playtesting|gameplay audit",
+    "studio": "rojo|studio sync|architecture|bootstrap|plugin|setup|project structure|source drift|studio workflow|toolchain|starterplayer|modulescript layout|sourcemap|research|docs|documentation|existing project|codebase|api|project audit|investigate|studio|existing code",
+    "luau": "luau|strict|type error|script error|yield|connection leak|memory leak|race condition|module|promise|cancellation|cleanup|refactor|queue",
+    "art": "blender|sculta|sculpt|modeling|modelling|glb|fbx|retopology|mesh|texture|textures|glossy|pbr|rock|rocks|assets|uv|building facade|material|materials|bake|topology",
+    "character": "animation|animations|rig|rigging|walk cycle|run cycle|character design|character|avatar|bones|pose|animator|foot slide|foot sliding|skin weights|r15|r6|skinning|locomotion",
+    "combat": "combat|damage|sword|ability|abilities|parry|stun|iframe|attack|hitbox|melee|shooting|weapon|recoil|cooldown|hit registration",
+    "commerce": "receipt|receipts|monetization|developer product|developer products|game pass|gamepass|paid random|robux|marketplaceservice|processreceipt|refund|policyservice",
+    "data": "save|saves|saving|datastore|data store|data stores|datastores|persistence|persistent|rejoin|lost progress|inventory|updateasync|migration|charged twice|double charge|session lock|rollback data",
+    "economy": "balance|grind|xp|economy|inflation|prices|pacing|drop rate|drop rates|reward curve|progression|loot|currency|sinks|unlock|prestige",
+    "effects": "vfx|particles|particle|hit stop|hitstop|feel|juice|game feel|lighting|lighting audit|impact|telegraph|feedback|weather|day night|visual effects|overdraw|effects|atmosphere",
+    "audio": "audio|sound|sounds|sound design|soundtrack|sfx|mix|loudness|spatial audio|wav|clipping|footsteps|music|silent|hear",
+    "camera": "camera|aim|fov|sensitivity|first person|third person|shoulder|zoom|cutscene|cinematic|motion sickness|spectate|camera shake",
+    "network": "network|networking|remote|remotes|remoteevent|remotefunction|packet loss|replication|prediction|desync|rubber banding|latency|server authority|rate limit|lag compensation|multiplayer|security",
+    "npc": "npc|npcs|enemy|enemies|pathfinding|ai behavior|bot|bots|patrol|chase|navigation|behavior tree|aggro|crowd|game ai",
+    "physics": "physics|vehicle|vehicles|raycast|projectile|suspension|wheel|car|jump|gravity|ragdoll|collision|network ownership|physics constraints|moving platform|knockback|ball|vehicle handling",
+    "profile": "fps|slow|frame time|stutter|lag|profiling|performance|optimization|optimize|microprofiler|memory|profiler|framerate|hitch|draw calls|frame drops|low end",
+    "quests": "quest|quests|dialogue|dialog|branching|conversation|craft|crafting|recipe|recipes|survival|hunger|rpg|questline|story|skill tree|dialogues",
+    "release": "publish|publishing|release|rollback|go live|launch|live ops|liveops|open cloud|analytics|rollout|ab test|experiments|deployment",
+    "rounds": "round|rounds|round timer|intermission|team balance|lobby|matchmaking|teleport|queue players|rematch|match flow|late join|respawns|teleportservice",
+    "social": "social|chat|moderation|party|parties|trading|trade|guild|guilds|text filtering|roleplay|invite|player text|user generated|friends|housing",
+    "ui": "ui|ux|gui|hud|input|inputs|controller|gamepad|keyboard|controls|mobile|touch|button|buttons|shop|menu|focus|localization|responsive|accessibility|layout|font|typography|hotbar",
+    "world": "world|level|level design|map|dynamic map|living world|terrain|dungeon|procedural|terrain editor|procedural generation|doors|door|building|houses|house|biome|biomes|streaming|streamingenabled|landmark|open world|worldbuilding|seed|chunk|chunks",
+    "design": "design|game design|mechanic|mechanics|gameplay|gameplay loop|player experience|game idea|game concept|difficulty|art direction|playability|player motivation|game systems|gameplay design|systems design|prototyping|creativity"
+  }
+}

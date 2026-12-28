@@ -1,7 +1,7 @@
 {
   "name": "roblox-fieldkit",
-  "version": "0.1.0",
-  "description": "Roblox Studio workflows, tested Luau modules and a Sculta asset lab for Claude Code.",
+  "version": "0.2.0",
+  "description": "Roblox development skills for Claude Code, from project research and Luau to Blender audits and Studio playtests.",
   "author": {
     "name": "Mister-Melik"
   },

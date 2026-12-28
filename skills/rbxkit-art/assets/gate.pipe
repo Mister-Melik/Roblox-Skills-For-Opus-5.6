@@ -1,0 +1,27 @@
+# Sculta Pipe, metres Z up. A working leaf grouped around its hinge line.
+left = box(0.16,0.24,2.2) | bevel(vertical,0.014) | align_z0(0) | move(-0.13,0,0) | mat("stone",color=(0.58,0.46,0.33),roughness=0.9)
+right = box(0.16,0.24,2.2) | bevel(vertical,0.014) | align_z0(0) | move(1.33,0,0) | mat("stone",color=(0.58,0.46,0.33),roughness=0.9)
+lintel = box(1.76,0.3,0.18) | bevel(top_rim,0.02) | align_z0(2.2) | move(0.6,0,0) | mat("stone",color=(0.58,0.46,0.33),roughness=0.9)
+leaf = box(1.2,0.07,2.08) | bevel(all,0.009) | align_z0(0.06) | move(0.6,0,0) | mat("paint",color=(0.018,0.22,0.23),roughness=0.72)
+handle = cyl(0.045,0.08,segs=12,axis=y) | move(1.08,-0.075,1) | mat("bronze",color=(0.9,0.53,0.16),metallic=1,roughness=0.43)
+upper = box(1.12,0.018,0.08) | align_z0(1.8) | move(0.6,-0.044,0) | mat("rail",color=(0.03,0.33,0.31),roughness=0.7)
+lower = box(1.12,0.018,0.08) | align_z0(0.34) | move(0.6,-0.044,0) | mat("rail",color=(0.03,0.33,0.31),roughness=0.7)
+
+group("Gate/Moving", ["leaf","handle","upper","lower"], pivot=(0,0.045,0))
+group("Gate/Frame", ["left","right","lintel"])
+
+assert grounded(left)
+assert grounded(right)
+# swing_clear returns signed distance. Explicitly require a two-centimetre gap.
+assert swing_clear(leaf,left,origin=(0,0.045,0),axis=(0,0,1),deg=90,steps=36) >= 0.02, "leaf must clear left"
+assert swing_clear(leaf,right,origin=(0,0.045,0),axis=(0,0,1),deg=90,steps=36) >= 0.02, "leaf must clear right"
+assert swing_clear(leaf,lintel,origin=(0,0.045,0),axis=(0,0,1),deg=90,steps=36) >= 0.02, "leaf must clear lintel"
+assert swing_clear(handle,left,origin=(0,0.045,0),axis=(0,0,1),deg=90,steps=36) >= 0.02, "handle must clear left"
+assert swing_clear(handle,right,origin=(0,0.045,0),axis=(0,0,1),deg=90,steps=36) >= 0.02, "handle must clear right"
+assert swing_clear(handle,lintel,origin=(0,0.045,0),axis=(0,0,1),deg=90,steps=36) >= 0.02, "handle must clear lintel"
+assert swing_clear(upper,left,origin=(0,0.045,0),axis=(0,0,1),deg=90,steps=36) >= 0.02, "upper must clear left"
+assert swing_clear(upper,right,origin=(0,0.045,0),axis=(0,0,1),deg=90,steps=36) >= 0.02, "upper must clear right"
+assert swing_clear(upper,lintel,origin=(0,0.045,0),axis=(0,0,1),deg=90,steps=36) >= 0.02, "upper must clear lintel"
+assert swing_clear(lower,left,origin=(0,0.045,0),axis=(0,0,1),deg=90,steps=36) >= 0.02, "lower must clear left"
+assert swing_clear(lower,right,origin=(0,0.045,0),axis=(0,0,1),deg=90,steps=36) >= 0.02, "lower must clear right"
+assert swing_clear(lower,lintel,origin=(0,0.045,0),axis=(0,0,1),deg=90,steps=36) >= 0.02, "lower must clear lintel"

@@ -1,4 +1,5 @@
 """Inspect a trusted GLB in a new Blender process. Never saves the scene."""
+
 import argparse
 import json
 import math
@@ -17,7 +18,7 @@ def main():
     parser.add_argument("--meshes", type=int)
     parser.add_argument("--height", type=float)
     parser.add_argument("--require-rig", action="store_true")
-    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
     if args.file.suffix.lower() != ".glb" or not args.file.is_file():
         parser.error("expected an existing .glb file")
     before = set(bpy.data.objects)
