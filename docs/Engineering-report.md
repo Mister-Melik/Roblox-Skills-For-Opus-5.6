@@ -28,7 +28,9 @@ python -I verify.py --pairs --claude --rojo --blender blender
 | Visual production | Blender imported the three-mesh, 164-triangle calibration asset and rejected a 100-triangle cap. Sculta checked 12 moving/frame pairs at 37 poses and rejected a narrowed opening. The seven-mesh assembly imported at 188 triangles. |
 | Motion | Generated a synthetic rig in a disposable process. Checked pose sheet output, drift compensation, bad weights, incorrect binding, loop seam, root travel, stationary action and overwrite protection. |
 | Discovery regression | All 23 authored [lookup probes](../benchmarks/routing.json) included their intended specialist in the first two results. This checks the local phrase index, not model reasoning or blind accuracy. |
-| CLI smoke test | A lean project install and an explicit director request led Claude Code to audit_motion.py. It correctly used the plant interval, controller velocity and loop distinction for foot drift. No actual user clip was analyzed. See the [model caveat](Compatibility.md). |
+| CLI smoke test | A lean project install and an explicit director request led Claude Code to audit_motion.py. It correctly used the plant interval, controller velocity and loop distinction for foot drift. No actual user clip was analyzed. In a second fresh install, an ordinary animation question also triggered the director without naming it. See the [test prompt](../benchmarks/README.md#lean-discovery-smoke-test) and [model caveat](Compatibility.md). |
+
+The [hosted workflow](https://github.com/Mister-Melik/Roblox-Skills-For-Opus-5.6/actions/runs/52203436440) passed on Ubuntu with Python 3.10 and Windows with Python 3.13. Lune passed independently on Ubuntu. A fresh public clone reproduced all local checks. Both direct bundle downloads matched the checked-in SHA-256 digests after retries for intermittent raw-content HTTP 503 errors.
 
 ## What changed after review
 

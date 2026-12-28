@@ -53,6 +53,14 @@ These measure implementations or workflows. They do not compare agent arms.
 
 Local microbenchmark with Lune 0.11.2, one warm-up each, 21 alternating pairs, wall-clock samples via os.clock in milliseconds per batch. Single recorded run on the development PC. Linear table.find p50 9.0615 and p95 9.9853. Indexed lookup including construction p50 0.3332 and p95 0.5539. This result applies to this synthetic batch. The index uses extra memory and real dynamic sets must be maintained. Repeat on the target device and check the profiler before changing gameplay.
 
+## Lean discovery smoke test
+
+From the public checkout at `2efc686`, installed into an empty project with `python -I toolkit.py install --agent claude --project <empty-folder> --lean`. Started a new Claude Code 2.1.337 session in that project. Project settings only, no MCP servers, session persistence disabled, tools limited to Skill, Glob and Read. No tool run was simulated.
+
+> For a Roblox project I want to audit the feet sliding in my Blender animation. What tool already in this project can check this, and how should I account for my character moving in the engine? Answer with the actual local script name and flags in under 80 words. Read only. No shell commands or external access.
+
+The first tool call was Skill with rbxkit-director, followed by local discovery and a read. The answer identified the character library path, audit_motion.py, plant intervals, controller velocity in Blender units per second and the difference between in-place and authored travel. It explicitly said the asset had not been checked. It exceeded the requested word limit. There was no user animation in the test directory. This is one positive discovery observation on one host. The local CLI also warned about the requested model name. See [compatibility](../docs/Compatibility.md).
+
 ## Current lookup and integration checks
 
 The [routing probes](routing.json) supply one concrete task per specialist. Run `python -I tests/test_workflows.py` to check inclusion in the first two local matches, compact resource equivalence, path safety and evidence handling. These prompts are authored regressions. They do not measure automatic model activation. The Studio demo mentioned above was historical and has been removed from the distribution. See [current evidence](../docs/Engineering-report.md).
