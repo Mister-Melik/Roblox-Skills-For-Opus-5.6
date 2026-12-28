@@ -49,7 +49,8 @@ class Workflows(unittest.TestCase):
                 self.assertEqual(src.read_bytes(), (folder / "library" / name / rel).read_bytes())
         script = folder / "scripts/route.py"
         guide = self.call("repair animation rig", "--one", script=script).strip()
-        self.assertEqual(Path(guide), folder / "library/rbxkit-character/GUIDE.md")
+        # A Windows temp directory can use an 8.3 alias while the router returns its canonical name.
+        self.assertTrue(Path(guide).samefile(folder / "library/rbxkit-character/GUIDE.md"))
         self.assertIn("audit_motion.py", self.call("rig", "--brief", script=script))
         self.call("install", "--agent", "claude", "--user", "--lean", expected=2, env=env)
         self.assertFalse((self.root / ".claude/settings.json").exists())

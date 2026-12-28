@@ -3,7 +3,7 @@
 **Professional Roblox development skills for Claude Code and other coding agents.** Start with your own idea or an existing project. Fieldkit helps the agent research APIs, trace working code, build changes, inspect the result in Studio and catch regressions.
 
 [![Verify Fieldkit](https://github.com/Mister-Melik/Roblox-Skills-For-Opus-5.6/actions/workflows/validate.yml/badge.svg)](https://github.com/Mister-Melik/Roblox-Skills-For-Opus-5.6/actions/workflows/validate.yml)
-**v0.2.0** · [Lean ZIP](https://raw.githubusercontent.com/Mister-Melik/Roblox-Skills-For-Opus-5.6/main/downloads/roblox-fieldkit-0.2.0/roblox-fieldkit-lean-0.2.0.zip) · [Full toolkit](https://raw.githubusercontent.com/Mister-Melik/Roblox-Skills-For-Opus-5.6/main/downloads/roblox-fieldkit-0.2.0/roblox-fieldkit-0.2.0.zip) · [Individual skills and checksums](downloads/roblox-fieldkit-0.2.0) · [Test results](docs/Engineering-report.md)
+**v0.2.0** · [Lean ZIP](https://raw.githubusercontent.com/Mister-Melik/Roblox-Skills-For-Opus-5.6/refs/heads/main/downloads/roblox-fieldkit-0.2.0/roblox-fieldkit-lean-0.2.0.zip) · [Full toolkit](https://raw.githubusercontent.com/Mister-Melik/Roblox-Skills-For-Opus-5.6/refs/heads/main/downloads/roblox-fieldkit-0.2.0/roblox-fieldkit-0.2.0.zip) · [All files and checksums](downloads/roblox-fieldkit-0.2.0) · [Test results](docs/Engineering-report.md)
 
 ## Ask Claude Code to install it
 
