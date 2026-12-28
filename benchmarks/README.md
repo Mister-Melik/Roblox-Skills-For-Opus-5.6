@@ -53,6 +53,10 @@ These measure implementations or workflows. They do not compare agent arms.
 
 Local microbenchmark with Lune 0.11.2, one warm-up each, 21 alternating pairs, wall-clock samples via os.clock in milliseconds per batch. Single recorded run on the development PC. Linear table.find p50 9.0615 and p95 9.9853. Indexed lookup including construction p50 0.3332 and p95 0.5539. This result applies to this synthetic batch. The index uses extra memory and real dynamic sets must be maintained. Repeat on the target device and check the profiler before changing gameplay.
 
+## Current lookup and integration checks
+
+The [routing probes](routing.json) supply one concrete task per specialist. Run `python -I tests/test_workflows.py` to check inclusion in the first two local matches, compact resource equivalence, path safety and evidence handling. These prompts are authored regressions. They do not measure automatic model activation. The Studio demo mentioned above was historical and has been removed from the distribution. See [current evidence](../docs/Engineering-report.md).
+
 ## Next evaluation prompts
 
 1. “A two-player spear hits both shoulder and torso. Make the victim take one hit per cast under simulated delay.” Check team, visibility, death during windup, replay and both observers.

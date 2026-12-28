@@ -1,78 +1,67 @@
 # Roblox Fieldkit
 
-Twelve project-installable Agent Skills for building and testing Roblox experiences. Start with the workflow that matches the bug or feature. Each skill includes a concrete artifact such as a Luau module, an import check, a test matrix or a release record.
+**Professional Roblox development skills for Claude Code and other coding agents.** Start with your own idea or an existing project. Fieldkit helps the agent research APIs, trace working code, build changes, inspect the result in Studio and catch regressions.
 
-**0.1.0 · Developer preview**
+[![Verify Fieldkit](https://github.com/Mister-Melik/Roblox-Skills-For-Opus-5.6/actions/workflows/validate.yml/badge.svg)](https://github.com/Mister-Melik/Roblox-Skills-For-Opus-5.6/actions/workflows/validate.yml)
+**v0.2.0** · [Lean ZIP](https://raw.githubusercontent.com/Mister-Melik/Roblox-Skills-For-Opus-5.6/main/downloads/roblox-fieldkit-0.2.0/roblox-fieldkit-lean-0.2.0.zip) · [Full toolkit](https://raw.githubusercontent.com/Mister-Melik/Roblox-Skills-For-Opus-5.6/main/downloads/roblox-fieldkit-0.2.0/roblox-fieldkit-0.2.0.zip) · [Individual skills and checksums](downloads/roblox-fieldkit-0.2.0) · [Test results](docs/Engineering-report.md)
 
-[Download all 12 skills](https://raw.githubusercontent.com/Mister-Melik/Roblox-Skills-For-Opus-5.6/main/downloads/roblox-fieldkit-0.1.0/roblox-fieldkit-0.1.0.zip) · [Individual packages](downloads/roblox-fieldkit-0.1.0) · [Play Signal Yard in Studio](https://raw.githubusercontent.com/Mister-Melik/Roblox-Skills-For-Opus-5.6/ed567e3/downloads/SignalYard-0.1.0.rbxl)
+## Ask Claude Code to install it
 
-Extract the full skill ZIP before running the installer. For the playable demo, download the RBXL file, open it in Roblox Studio and press Play. The [relay model](downloads/relay.glb) is a separate modeling exercise.
-
-![Relay crystal rendered from four angles](downloads/relay.png)
-
-[Install](INSTALL.md) · [Workflows](WORKFLOWS.md) · [Demo](demo/README.md) · [Benchmark evidence](benchmarks/README.md) · [Compatibility](docs/Compatibility.md) · [Research](docs/Research.md)
-
-## Try it in a game project
-
-From this repository or the full extracted package, point the installer at an **existing** game project. Python 3.10+ is the intended baseline. The installer uses only the standard library.
-
-```sh
-python toolkit.py list
-python toolkit.py check
-python toolkit.py install --agent claude --project "../MyGame" --skill rbxkit-data --dry-run
-python toolkit.py install --agent claude --project "../MyGame" --skill rbxkit-data
+```text
+Install Roblox Fieldkit from https://github.com/Mister-Melik/Roblox-Skills-For-Opus-5.6
+for my local Claude Code account. Review INSTALL.md and use the lean install.
+Preserve existing skills and settings. Confirm the director can find its
+specialist guides. Leave my game files untouched.
 ```
 
-Omit the skill option for a fresh full install. Use `--agent codex` for a Codex project. Existing skill directories block the operation before copying. For manual installation, copy whole skill folders as described in [INSTALL.md](INSTALL.md).
+The lean install exposes **one skill** with **23 specialist guides** on demand. The full install exposes all 24 independently. Both include the same 27 Luau modules and eight Python tools. No game templates, genre presets, hooks, telemetry or required background service.
 
-Start Claude Code from the game project and try the following.
+**Prefer a manual install?** Extract the lean ZIP and copy `skills/rbxkit-director` to `~/.claude/skills/`. Start a fresh session and use `/rbxkit-director` with your own request. [Project installs, Codex, plugins and other models](INSTALL.md)
 
-> /rbxkit-data Our shop occasionally charges twice after a timeout. Trace the existing writer. Preserve its ownership rules, reproduce the duplicate in a local test and show me what still needs a real rejoin.
+## What changes in a working session?
 
-For a session-only plugin, use `claude --plugin-dir "/absolute/path/to/Roblox-Skills-For-Opus-5.6"` and invoke `/roblox-fieldkit:rbxkit-data`. No Studio connection, hosting account or API key is needed to read the skills. Live work requires the appropriate tools and authorization.
+| Ask your agent | Evidence to expect |
+|---|---|
+| “Preserve our inventory API and fix the double charge.” | The existing write path by file and line, a lost-acknowledgement reproduction, one durable grant and a retry test |
+| “Why do the feet slide when this animation loops?” | A [Blender contact check](skills/rbxkit-character/references/contact.md) that accounts for controller travel, a pose sheet and a separate seam test |
+| “Check whether a first-time player can tell what to do.” | Actual player-view captures, the first mismatch between cue and action, a focused correction and a matched retest |
+| “Keep the visual detail and fix the hitch.” | A profile separating rendering, simulation and scripts, frame-time percentiles, longest continuous stall and a check that the intended look survived |
 
-## Choose a skill
+The agent needs access to the relevant source and tools. Screenshots require a capture and vision path. Sound quality requires listening. [Studio access](https://create.roblox.com/docs/studio/mcp) is configured separately. A missing observation should be reported as unverified.
 
-| Skill | Use it for | Included resource |
+## Explore the library
+
+| Discipline | Guides | What comes with them |
 |---|---|---|
-| [rbxkit-studio](skills/rbxkit-studio/SKILL.md) | Architecture, source ownership and safe Studio iteration | Feature contract |
-| [rbxkit-luau](skills/rbxkit-luau/SKILL.md) | Typed modules, yielding races and leaked connections | Lifetime scope with tickets and teardown |
-| [rbxkit-combat](skills/rbxkit-combat/SKILL.md) | Multiplayer abilities, server checks and hit confirmation | Rate, cooldown and damage guards |
-| [rbxkit-data](skills/rbxkit-data/SKILL.md) | Inventory, DataStores, migration and retry safety | Purchase transform, migration and retry adapter |
-| [rbxkit-npc](skills/rbxkit-npc/SKILL.md) | Perception, leashing and asynchronous path recovery | Guard state and retry controller |
-| [rbxkit-world](skills/rbxkit-world/SKILL.md) | Procedural layout, traversal and streaming | Seeded maze graph and independent connectivity test in source |
-| [rbxkit-art](skills/rbxkit-art/SKILL.md) | Sculta modeling, Blender handoff, rigging and animation | Original relay model, mesh audit and posing lab |
-| [rbxkit-effects](skills/rbxkit-effects/SKILL.md) | Hit feedback, particle overdraw, lighting and audio | Burst budget |
-| [rbxkit-ui](skills/rbxkit-ui/SKILL.md) | Touch-first HUDs, shop state, focus and cross-input UX | Grid solver and device matrix |
-| [rbxkit-economy](skills/rbxkit-economy/SKILL.md) | Reward pacing, sinks, stalls and unlocks | Offline progression calculator |
-| [rbxkit-profile](skills/rbxkit-profile/SKILL.md) | Debugging, profiling and regression experiments | Frame-time CSV analyzer |
-| [rbxkit-release](skills/rbxkit-release/SKILL.md) | Publishing readiness, live changes and recovery | Dry-run decision record |
+| Direction and discovery | [Director](skills/rbxkit-director/SKILL.md) · [Design](skills/rbxkit-design/SKILL.md) · [Studio](skills/rbxkit-studio/SKILL.md) | On-demand topic lookup, creative critique, API research, Rojo mapping check and Luau source index |
+| Engineering | [Luau](skills/rbxkit-luau/SKILL.md) · [Networking](skills/rbxkit-network/SKILL.md) · [Data](skills/rbxkit-data/SKILL.md) | Lifetime management, queues, security review, snapshot reconciliation, migrations and fenced writes |
+| Play and simulation | [Combat](skills/rbxkit-combat/SKILL.md) · [Physics](skills/rbxkit-physics/SKILL.md) · [NPCs](skills/rbxkit-npc/SKILL.md) · [Rounds](skills/rbxkit-rounds/SKILL.md) | Hit windows, projectile sweeps, suspension math, path budgets, matchmaking and stale round rejection |
+| Systems and trust | [Quests](skills/rbxkit-quests/SKILL.md) · [Economy](skills/rbxkit-economy/SKILL.md) · [Commerce](skills/rbxkit-commerce/SKILL.md) · [Social](skills/rbxkit-social/SKILL.md) | Dialogue graph checks, crafting, survival, progression distributions, receipts, player permissions and agreement revisions |
+| World and character | [World](skills/rbxkit-world/SKILL.md) · [Art](skills/rbxkit-art/SKILL.md) · [Character](skills/rbxkit-character/SKILL.md) | Procedural reachability, terrain, moving environments, Sculta clearance tests, materials, Blender mesh and rig audits, animation markers |
+| Player experience | [UI and input](skills/rbxkit-ui/SKILL.md) · [Camera](skills/rbxkit-camera/SKILL.md) · [Effects](skills/rbxkit-effects/SKILL.md) · [Audio](skills/rbxkit-audio/SKILL.md) | Clipping checks, framing, focus, lighting, event reconciliation, sound design and PCM analysis |
+| Quality and operations | [Playtest](skills/rbxkit-playtest/SKILL.md) · [Profile](skills/rbxkit-profile/SKILL.md) · [Release](skills/rbxkit-release/SKILL.md) | First-session review, evidence checker, stall measurements, analytics, rollout and recovery |
 
-## Run the examples
+[How the skills work together](WORKFLOWS.md) · [Compatibility](docs/Compatibility.md) · [Research](docs/Research.md)
 
-With [Lune](https://github.com/lune-org/lune) installed, run `lune run tests/state` to exercise purchase retries and stale callbacks. With [Rojo](https://rojo.space/docs/v7/getting-started/installation/) installed, build a disposable Studio place.
+![Original Blender lighting study with warm sails, a layered coastline and cool sea haze](docs/images/material-study.png)
+
+*An original Blender study in silhouette, depth and material contrast. This illustration appears only in the documentation. Your project sets the art direction.*
+
+## Try the tools
+
+From the full ZIP or a source checkout, use Python 3.10+ with the standard library. Replace the project path with your source directory.
 
 ```sh
-rojo build demo.project.json -o SignalYard.rbxl
+python -I toolkit.py check
+python -I toolkit.py route "preserve the existing dialogue state after a reconnect" --brief
+python -I toolkit.py map ../MyGame/src --focus persistence
+python -I toolkit.py install --agent claude --user --lean
 ```
 
-Open the file locally in Studio, press Play, stand near the crystal, pulse three times and buy a beacon. The same modules installed by the skills power the server transaction and cue budget. The demo keeps state in memory and makes no cloud writes. For a modeling exercise, [export a relay with Sculta and check it in Blender](skills/rbxkit-art/references/relay.md).
+The source edition includes [repeatable evaluations](benchmarks/README.md) and [tests](tests). Run `python -I verify.py` with Lune, StyLua and luau-lsp available. Add `--claude --pairs --rojo --blender blender` for local plugin discovery, archived task comparisons, Rojo and the Sculta/Blender labs.
 
-## Evidence
+Fieldkit supplies instructions and tools to a host agent. It does not train model weights. Current tests cover specific workflows and make no claim about a universal improvement multiplier.
 
-Two small independent task pairs passed the same runtime checks with and without skills. Strict analysis found three type errors in the unaided inventory submission and none in the assisted submission. Both patrol submissions passed analysis. See [raw submissions, commands and limits](benchmarks/README.md). These observations do not establish a general productivity gain.
+[Changes](CHANGELOG.md) · [Contribute](CONTRIBUTING.md) · [Roadmap](docs/Roadmap.md) · [Attribution](NOTICE.md) · [License status](LICENSE)
 
-The full source verification command is `python verify.py --pairs --claude --rojo --blender blender` with the [listed tools](docs/Compatibility.md) installed. Use `python -I tests/test_tools.py` for packaging and frame analysis tests alone. Build local ZIPs with `python toolkit.py pack`. Outputs are written under dist and existing releases are preserved.
-
-## Source layout
-
-- `skills/` holds independent entrypoints, references, assets and scripts.
-- `.claude-plugin/` exposes the same tree without duplicating content.
-- `demo/` and `demo.project.json` are the playable integration example.
-- `tests/` and `benchmarks/` contain local tests, challenge prompts and raw evidence.
-- `toolkit.py` manages discovery, checks, project installation and packaging. `verify.py` exercises the source edition.
-- `docs/` records research, compatibility, release practice and the engineering review.
-
-[Contributing](CONTRIBUTING.md) · [Changes](CHANGELOG.md) · [Roadmap](docs/Roadmap.md) · [Engineering report](docs/Engineering-report.md) · [License status](LICENSE) · [Attribution](NOTICE.md)
-
-The original repository specified “Sculpta.” This project targets the locally verified **Sculta** tool for procedural modeling and uses Blender for independent measurement, rigging and animation workflows. Distribution terms remain undecided. No marketplace listing or public release is part of this build.
+**Rights** · The repository owner has not granted an open-source or commercial redistribution license. Review the notice before reuse.
